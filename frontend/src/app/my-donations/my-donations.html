@@ -1,0 +1,46 @@
+<div class="donations-container">
+
+  <h2>My Donations</h2>
+  <p class="subtitle">Track the food donations you have submitted.</p>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading your donations...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && donations.length === 0"
+       class="empty">
+    <h3>No Donations Yet!</h3>
+    <p>You haven't donated any food yet.</p>
+  </div>
+
+  <div class="donation-list" *ngIf="donations.length > 0">
+
+    <div class="donation-card" *ngFor="let donation of donations">
+
+      <h3>{{ donation.foodName }}</h3>
+
+      <p><strong>Category:</strong> {{ donation.category }}</p>
+
+      <p><strong>Quantity:</strong> {{ donation.quantity }}</p>
+
+      <p><strong>Description:</strong> {{ donation.description }}</p>
+
+      <p><strong>Pickup Address:</strong> {{ donation.pickupAddress }}</p>
+
+      <p><strong>Expiry Date:</strong> {{ donation.expiryDate }}</p>
+
+      <span class="status">{{ donation.status }}</span>
+
+    </div>
+
+  </div>
+
+  <button class="back-btn" routerLink="/donor-dashboard">
+    Back to Dashboard
+  </button>
+
+</div>

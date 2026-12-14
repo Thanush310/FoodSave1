@@ -1,0 +1,71 @@
+.donation-container {
+  min-height: 100vh;
+  background: #f2f8f2;
+  padding: 40px 15px;
+  font-family: Arial, sans-serif;
+}
+
+.donation-card {
+  max-width: 550px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.donation-card h1,
+.donation-card h2 {
+  text-align: center;
+  color: #218838;
+}
+
+.donation-card p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 13px;
+  background: #218838;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #176b2c;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}

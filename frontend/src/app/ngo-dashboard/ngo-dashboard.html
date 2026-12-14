@@ -1,0 +1,247 @@
+<div class="dashboard-container">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h2>🥗 FoodSave | NGO Dashboard</h2>
+
+    <div class="nav-right">
+      <span>Welcome, {{ ngoName }}</span>
+      <button (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+
+  <div class="dashboard-content">
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <div>
+        <h1>Welcome, {{ ngoName }}! 👋</h1>
+        <p>
+          Discover available food donations and help people
+          who need food. Your work makes a difference!
+        </p>
+      </div>
+
+      <div class="welcome-icon">🤝</div>
+    </section>
+
+
+    <!-- Messages -->
+    <div *ngIf="successMessage" class="success-message">
+      ✅ {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+
+    <!-- Notifications -->
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <h2>🔔 Notifications</h2>
+          <p>Updates about new food donations</p>
+        </div>
+
+        <span class="notification-badge">
+          {{ unreadCount }} Unread
+        </span>
+      </div>
+
+      <div *ngIf="notifications.length === 0" class="empty-card">
+        <h3>No Notifications Yet!</h3>
+        <p>New food donation alerts will appear here.</p>
+      </div>
+
+      <div class="notification-list">
+
+        <div class="notification-card"
+             *ngFor="let notification of notifications">
+
+          <h3>🍱 New Food Donation</h3>
+
+          <p>{{ notification.message }}</p>
+
+          <p>
+            <strong>Donation ID:</strong>
+            {{ notification.donationId }}
+          </p>
+
+          <p>
+            <strong>Received:</strong>
+            {{ notification.createdAt | date:'medium' }}
+          </p>
+
+          <span class="status-badge">
+            {{ notification.read ? 'Read' : 'New' }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Available Donations -->
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <h2>🍱 Available Food Donations</h2>
+          <p>Food shared by donors that is still available.</p>
+        </div>
+
+        <span class="count-badge">
+          {{ donations.length }} Available
+        </span>
+      </div>
+
+
+      <div *ngIf="isLoading" class="empty-card">
+        Loading available donations...
+      </div>
+
+
+      <div *ngIf="!isLoading && donations.length === 0"
+           class="empty-card">
+
+        <h3>No Available Donations</h3>
+        <p>New food donations will appear here.</p>
+
+      </div>
+
+
+      <div class="donation-grid">
+
+        <div class="donation-card"
+             *ngFor="let donation of donations">
+
+          <div class="donation-card-header">
+
+            <span class="food-icon">🥗</span>
+
+            <span class="available-badge">
+              Available
+            </span>
+
+          </div>
+
+          <h3>{{ donation.foodName }}</h3>
+
+          <p>
+            <strong>Category:</strong>
+            {{ donation.category }}
+          </p>
+
+          <p>
+            <strong>Quantity:</strong>
+            {{ donation.quantity }}
+          </p>
+
+          <p>
+            <strong>Description:</strong>
+            {{ donation.description }}
+          </p>
+
+          <p>
+            <strong>Pickup Address:</strong>
+            {{ donation.pickupAddress }}
+          </p>
+
+          <p class="expiry-info">
+            ⏰ <strong>Expires:</strong>
+            {{ donation.expiryDate | date:'medium' }}
+          </p>
+
+          <button
+            class="accept-btn"
+            [disabled]="isAccepting"
+            (click)="acceptDonation(donation.id)">
+
+            {{ isAccepting ? 'Processing...' : 'Accept Donation' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Accepted Donations -->
+    <section class="section">
+
+      <div class="section-heading">
+        <div>
+          <h2>✅ Accepted Donations</h2>
+          <p>Food donations accepted by your NGO.</p>
+        </div>
+
+        <span class="count-badge">
+          {{ acceptedDonations.length }} Accepted
+        </span>
+      </div>
+
+
+      <div *ngIf="acceptedDonations.length === 0"
+           class="empty-card">
+
+        <h3>No Accepted Donations Yet</h3>
+        <p>Donations you accept will appear here.</p>
+
+      </div>
+
+
+      <div class="donation-grid">
+
+        <div class="donation-card"
+             *ngFor="let donation of acceptedDonations">
+
+          <div class="donation-card-header">
+
+            <span class="food-icon">📦</span>
+
+            <span class="accepted-badge">
+              {{ donation.status }}
+            </span>
+
+          </div>
+
+          <h3>{{ donation.foodName }}</h3>
+
+          <p>
+            <strong>Quantity:</strong>
+            {{ donation.quantity }}
+          </p>
+
+          <p>
+            <strong>Pickup Address:</strong>
+            {{ donation.pickupAddress }}
+          </p>
+
+          <p class="expiry-info">
+            ⏰ <strong>Expires:</strong>
+            {{ donation.expiryDate | date:'medium' }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <h3>FoodSave ❤️</h3>
+      <p>Reducing Food Waste. Fighting Hunger. Building a Better Tomorrow.</p>
+    </footer>
+
+  </div>
+
+</div>

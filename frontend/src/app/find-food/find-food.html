@@ -1,0 +1,49 @@
+<div class="find-food-container">
+
+  <h2>Available Food Donations 🍱</h2>
+
+  <p class="subtitle">
+    Discover food donations shared by our generous donors.
+  </p>
+
+  <div *ngIf="isLoading" class="loading">
+    Loading available food...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && donations.length === 0"
+       class="empty">
+    <h3>No Food Available Right Now!</h3>
+    <p>Please check again later.</p>
+  </div>
+
+  <div class="food-list" *ngIf="donations.length > 0">
+
+    <div class="food-card" *ngFor="let donation of donations">
+
+      <h3>{{ donation.foodName }}</h3>
+
+      <p><strong>Category:</strong> {{ donation.category }}</p>
+
+      <p><strong>Quantity:</strong> {{ donation.quantity }}</p>
+
+      <p><strong>Description:</strong> {{ donation.description }}</p>
+
+      <p><strong>Pickup Address:</strong> {{ donation.pickupAddress }}</p>
+
+      <p><strong>Expiry Date:</strong> {{ donation.expiryDate }}</p>
+
+      <span class="status">{{ donation.status }}</span>
+
+    </div>
+
+  </div>
+
+  <button class="back-btn" routerLink="/">
+    Back to Home
+  </button>
+
+</div>

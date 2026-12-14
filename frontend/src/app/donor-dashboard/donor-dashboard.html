@@ -1,0 +1,158 @@
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      🥗 <span>FoodSave</span>
+    </div>
+
+    <p class="menu-title">MENU</p>
+
+    <a routerLink="/donor-dashboard" class="menu-item active">
+      🏠 Dashboard
+    </a>
+
+    <a routerLink="/donate-food" class="menu-item">
+      🍱 Donate Food
+    </a>
+
+    <a routerLink="/my-donations" class="menu-item">
+      📦 My Donations
+    </a>
+
+    <a routerLink="/find-food" class="menu-item">
+      🔍 Find Food
+    </a>
+
+    <div class="sidebar-bottom">
+      <button class="logout-btn" (click)="logout()">
+        🚪 Logout
+      </button>
+    </div>
+
+  </aside>
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div>
+        <h2>Donor Dashboard</h2>
+        <p>Manage your food donations</p>
+      </div>
+
+      <div class="profile">
+        <div class="profile-icon">👤</div>
+        <span>{{ donorName }}</span>
+      </div>
+    </header>
+
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+
+      <div class="welcome-text">
+        <h1>Welcome back, {{ donorName }}! 👋</h1>
+
+        <p>
+          Your small contribution can make a big difference.
+          Share food, spread kindness and help people in need.
+        </p>
+
+        <button routerLink="/donate-food" class="primary-btn">
+          + Donate Food Now
+        </button>
+      </div>
+
+      <div class="welcome-image">
+        <span>🥗</span>
+        <h3>Share Food, Share Happiness!</h3>
+      </div>
+
+    </section>
+
+
+    <!-- Quick Actions -->
+    <section class="actions-section">
+
+      <h2>Quick Actions</h2>
+      <p class="section-subtitle">
+        Choose what you want to do today.
+      </p>
+
+      <div class="action-grid">
+
+        <!-- Donate Card -->
+        <div class="action-card">
+          <div class="card-icon donate-icon">🍱</div>
+
+          <h3>Donate Food</h3>
+
+          <p>
+            Have extra food? Share it with NGOs
+            and help people who need it.
+          </p>
+
+          <button routerLink="/donate-food">
+            Donate Now →
+          </button>
+        </div>
+
+
+        <!-- My Donations Card -->
+        <div class="action-card">
+          <div class="card-icon donation-icon">📦</div>
+
+          <h3>My Donations</h3>
+
+          <p>
+            View and manage the food donations
+            you have submitted.
+          </p>
+
+          <button routerLink="/my-donations">
+            View Donations →
+          </button>
+        </div>
+
+
+        <!-- Find Food Card -->
+        <div class="action-card">
+          <div class="card-icon find-icon">🔍</div>
+
+          <h3>Find Food</h3>
+
+          <p>
+            Explore available food donations
+            shared by other donors.
+          </p>
+
+          <button routerLink="/find-food">
+            Explore Food →
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Bottom Banner -->
+    <section class="impact-banner">
+      <div>
+        <h2>Every Meal Matters ❤️</h2>
+        <p>
+          Together, we can reduce food waste and fight hunger.
+          Be the reason someone smiles today!
+        </p>
+      </div>
+
+      <div class="banner-icon">🌍</div>
+    </section>
+
+  </main>
+
+</div>

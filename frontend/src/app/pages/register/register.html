@@ -1,0 +1,121 @@
+<div class="register-container">
+
+  <div class="register-card">
+
+    <h1>🥗 FoodSave</h1>
+
+    <h2>Create Account</h2>
+
+    <p>Join us to reduce food waste and fight hunger.</p>
+
+    <form #registerForm="ngForm" (ngSubmit)="registerUser()">
+
+      <!-- Full Name -->
+      <label>Full Name</label>
+
+      <input
+        type="text"
+        name="fullName"
+        [(ngModel)]="fullName"
+        placeholder="Enter your full name"
+        required
+      >
+
+      <!-- Email -->
+      <label>Email Address</label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="Enter your email"
+        required
+      >
+
+      <!-- Phone Number -->
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        name="phoneNumber"
+        [(ngModel)]="phoneNumber"
+        placeholder="Enter your phone number"
+        required
+      >
+
+      <!-- Password -->
+      <label>Password</label>
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Create password"
+        required
+      >
+
+      <!-- Confirm Password -->
+      <label>Confirm Password</label>
+
+      <input
+        type="password"
+        name="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        placeholder="Confirm password"
+        required
+      >
+
+      <!-- Role -->
+      <label>Select Your Role</label>
+
+      <select
+        name="role"
+        [(ngModel)]="role"
+        required
+      >
+
+        <option value="">Choose your role</option>
+
+        <option value="DONOR">Food Donor</option>
+
+        <option value="NGO">NGO</option>
+
+        <option value="VOLUNTEER">Volunteer</option>
+
+      </select>
+
+      <!-- Error Message -->
+      <p *ngIf="errorMessage" style="color: red;">
+        {{ errorMessage }}
+      </p>
+
+      <!-- Success Message -->
+      <p *ngIf="message" style="color: green;">
+        {{ message }}
+      </p>
+
+      <!-- Register Button -->
+      <button
+        type="submit"
+        [disabled]="isLoading || registerForm.invalid"
+      >
+
+        {{ isLoading ? 'Registering...' : 'Register' }}
+
+      </button>
+
+    </form>
+
+    <p class="login-text">
+
+      Already have an account?
+
+      <a routerLink="/login">Login</a>
+
+    </p>
+
+    <a routerLink="/" class="home-link">Back to Home</a>
+
+  </div>
+
+</div>
